@@ -23,6 +23,7 @@ type RestaurantData = {
 
 const RED = "#E23744";
 const GREEN = "#16A34A";
+const ORANGE = "#F59E0B";
 
 function Stars({ n }: { n: number }) {
   return <span className="text-[#F59E0B]">{"★".repeat(n)}</span>;
@@ -44,14 +45,19 @@ function timeAgo(iso: string) {
   return `${days} days ago`;
 }
 
+function ratingColor(rating: number) {
+  if (rating <= 1) return RED;
+  if (rating <= 3) return ORANGE;
+  return GREEN;
+}
+
 function RatingBadge({ value }: { value: number }) {
   return (
     <span
-      className="inline-flex items-baseline justify-center rounded-lg px-2.5 py-1 text-sm font-bold text-white shrink-0"
-      style={{ backgroundColor: GREEN }}
+      className="inline-flex items-center justify-center rounded-lg px-2.5 py-1 text-sm font-bold text-white shrink-0"
+      style={{ backgroundColor: ratingColor(value) }}
     >
       {value}
-      <span className="ml-0.5 text-[10px] font-medium opacity-80">/5</span>
     </span>
   );
 }
@@ -89,6 +95,22 @@ export default function RestaurantPage() {
 
   return (
     <main className="min-h-screen bg-[#F5F5F3] pb-32">
+      {/* ── Top header ────────────────────────────────────────────── */}
+      <header className="bg-white">
+        <div className="max-w-[560px] mx-auto px-4 py-3.5 flex items-center justify-between">
+          <span className="text-xl font-extrabold tracking-tight">
+            <span style={{ color: RED }}>zomato</span>
+            <span className="text-gray-300">-live</span>
+          </span>
+          <span
+            className="rounded-full bg-red-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest"
+            style={{ color: RED }}
+          >
+            Beta
+          </span>
+        </div>
+      </header>
+
       <div className="max-w-[560px] mx-auto px-4 pt-5">
 
         {/* ── Header card ─────────────────────────────────────────── */}
@@ -107,7 +129,7 @@ export default function RestaurantPage() {
               <h1 className="truncate text-xl font-bold text-gray-900">
                 {data.name}
               </h1>
-              <p className="mt-1 text-sm text-gray-500">{data.area}</p>
+              <p className="mt-1 text-sm text-gray-500">{data.area}, Noida</p>
 
               <div className="mt-3 flex flex-wrap gap-1.5">
                 <span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-semibold text-[#C2410C]">
